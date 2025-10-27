@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add Product</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  </head>
+  <body>
+    <h2>Add a New Product</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Add Product</button>
+    </form>
+
+    <hr>
+
+    <h3>Existing Products</h3>
+    <ul>
+      {% for x in prod %}
+        <li>{{ x.name }} — ${{ x.price }}</li>
+      {% empty %}
+        <li>No products yet.</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
